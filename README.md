@@ -32,7 +32,8 @@ Then use it:
 
     puts Roborabb::Lilypond.new(rock_1, bars: 16).to_lilypond
 
-The resulting file is immediately compilable with [lilypond][lilypond]:
+The resulting file is immediately compilable with [lilypond][lilypond] 2.26 or
+newer:
 
     sudo apt install lilypond # ubuntu lilypond install
 
@@ -45,7 +46,7 @@ See `examples` directory for more.
 Compatibility
 -------------
 
-Only tested on ruby 1.9.3. Requires 1.9, since it uses new style hashes.
+Requires Ruby 4.0 or newer. Only tested on the latest Ruby (see `.github/workflows/ci.yml`).
 
 Developing
 ----------

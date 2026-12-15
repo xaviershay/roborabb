@@ -30,13 +30,15 @@ module Roborabb
         plan = bar[:bar]
 
         preamble = ""
-        if last_plan.time_signature != plan.time_signature
+        time_changed = last_plan.time_signature != plan.time_signature
+        if time_changed
           preamble += %(\\time #{plan.time_signature}\n)
         end
 
-        if last_plan.beat_structure != plan.beat_structure && plan.beat_structure
-          preamble += %(\\set Staff.beatStructure = #'(%s)\n) % [
-            plan.beat_structure.join(' ')
+        # \time resets beatStructure, so set it again after any time change.
+        if (time_changed || last_plan.beat_structure != plan.beat_structure) && plan.beat_structure
+          preamble += %(\\set Timing.beatStructure = %s\n) % [
+            plan.beat_structure.join(',')
           ]
         end
         last_plan = plan
@@ -51,7 +53,7 @@ module Roborabb
       content = yield
 
       <<-LP
-      \\version "2.14.2"
+      \\version "2.26.0"
       \\header {
         title = "#{title}"
         subtitle = " "
@@ -65,7 +67,7 @@ module Roborabb
     def voice(direction)
       result = <<-LP
       \\new DrumVoice {
-        \\override Rest #'direction = ##{direction}
+        \\override Rest.direction = ##{direction.to_s.upcase}
         \\stem#{direction == :up ? "Up" : "Down"}   \\drummode {
           #{yield}
         }
