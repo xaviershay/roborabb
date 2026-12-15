@@ -45,7 +45,7 @@ See `examples` directory for more.
 Compatibility
 -------------
 
-Only tested on ruby 1.9.3. Requires 1.9, since it uses new style hashes.
+Requires Ruby 3.3 or newer. Tested on 3.3, 3.4 and 4.0 (see `.github/workflows/ci.yml`).
 
 Developing
 ----------

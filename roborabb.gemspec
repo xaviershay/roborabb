@@ -18,11 +18,12 @@ Gem::Specification.new do |gem|
                         Rakefile
                         roborabb.gemspec
                       )
-  gem.test_files    = Dir.glob("spec/**/*.rb")
   gem.name          = "roborabb"
   gem.require_paths = ["lib"]
   gem.version       = Roborabb::VERSION
-  gem.has_rdoc      = false
-  gem.add_development_dependency 'rspec', '~> 2.0'
-  gem.add_development_dependency 'rake'
+  gem.required_ruby_version = '>= 3.3'
+  # No longer a default gem as of Ruby 4.0.
+  gem.add_dependency 'ostruct'
+  gem.add_development_dependency 'rspec', '~> 3.13'
+  gem.add_development_dependency 'rake', '~> 13.4'
 end
