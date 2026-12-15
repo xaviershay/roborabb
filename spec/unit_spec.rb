@@ -193,7 +193,7 @@ RSpec.describe Roborabb::Lilypond do
       })]
       voices = output(generator).split("\\new DrumVoice")[1..-1]
       expect(voices[0]).to include("hh8 hh8")
-      expect(voices[0]).to include("\\override Rest #'direction = #up")
+      expect(voices[0]).to include("\\override Rest.direction = #UP")
       expect(voices[0]).to include("\\stemUp")
       expect(voices[1]).to include("bd8 sn8")
       expect(voices[1]).to include("\\stemDown")
@@ -228,9 +228,9 @@ RSpec.describe Roborabb::Lilypond do
         bar(beat_structure: [2, 3]),
       ]
       bars = output(generator, bars: 3).split('|')
-      expect(bars[0]).to include(%(\\set Staff.beatStructure = #'(3 2)))
-      expect(bars[1]).not_to include(%(\\set Staff.beatStructure))
-      expect(bars[2]).to include(%(\\set Staff.beatStructure = #'(2 3)))
+      expect(bars[0]).to include(%(\\set Timing.beatStructure = 3,2))
+      expect(bars[1]).not_to include(%(\\set Timing.beatStructure))
+      expect(bars[2]).to include(%(\\set Timing.beatStructure = 2,3))
     end
 
     it 'does not include beat structure if none provided' do
@@ -239,8 +239,24 @@ RSpec.describe Roborabb::Lilypond do
         bar(beat_structure: nil)
       ]
       bars = output(generator, bars: 2).split('|')
-      expect(bars[0]).to include(%(\\set Staff.beatStructure = #'(3 2)))
-      expect(bars[1]).not_to include(%(\\set Staff.beatStructure))
+      expect(bars[0]).to include(%(\\set Timing.beatStructure = 3,2))
+      expect(bars[1]).not_to include(%(\\set Timing.beatStructure))
+    end
+
+    it 're-includes beat structure when only the time signature changes' do
+      generator = [
+        bar(time_signature: "7/8", beat_structure: [3, 2, 2]),
+        bar(time_signature: "7/8", beat_structure: [3, 2, 2]),
+        bar(time_signature: "4/4", beat_structure: [3, 2, 2]),
+      ]
+      bars = output(generator, bars: 3).split('|')
+      expect(bars[1]).not_to include(%(\\set Timing.beatStructure))
+      expect(bars[2]).to include(%(\\time 4/4))
+      expect(bars[2]).to include(%(\\set Timing.beatStructure = 3,2,2))
+    end
+
+    it 'targets LilyPond 2.26' do
+      expect(output([bar])).to include(%(\\version "2.26.0"))
     end
 
     it 'includes a final double bar line' do

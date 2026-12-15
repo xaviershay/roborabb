@@ -7,6 +7,7 @@
 * Upgrade development dependencies to rake 13.4 and rspec 3.13
 * Replace Travis with GitHub Actions
 * Commit Gemfile.lock
+* Target LilyPond 2.26.0: `\\override Rest.direction = #UP/#DOWN` and `\\set Timing.beatStructure = 3,2,2` (re-emitted after a time signature change)
 
 ## 1.0.0 / 18 December 2011
 

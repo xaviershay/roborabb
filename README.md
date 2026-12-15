@@ -32,7 +32,8 @@ Then use it:
 
     puts Roborabb::Lilypond.new(rock_1, bars: 16).to_lilypond
 
-The resulting file is immediately compilable with [lilypond][lilypond]:
+The resulting file is immediately compilable with [lilypond][lilypond] 2.26 or
+newer:
 
     sudo apt install lilypond # ubuntu lilypond install
 
