@@ -21,7 +21,7 @@ Gem::Specification.new do |gem|
   gem.name          = "roborabb"
   gem.require_paths = ["lib"]
   gem.version       = Roborabb::VERSION
-  gem.required_ruby_version = '>= 3.3'
+  gem.required_ruby_version = '>= 4.0'
   # No longer a default gem as of Ruby 4.0.
   gem.add_dependency 'ostruct'
   gem.add_development_dependency 'rspec', '~> 3.13'

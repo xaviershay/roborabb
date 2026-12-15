@@ -45,7 +45,7 @@ See `examples` directory for more.
 Compatibility
 -------------
 
-Requires Ruby 3.3 or newer. Tested on 3.3, 3.4 and 4.0 (see `.github/workflows/ci.yml`).
+Requires Ruby 4.0 or newer. Only tested on the latest Ruby (see `.github/workflows/ci.yml`).
 
 Developing
 ----------

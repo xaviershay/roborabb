@@ -2,4 +2,3 @@
 *.pdf
 pkg/
 *.gem
-Gemfile.lock
